@@ -43,15 +43,13 @@ import Enterprise from "./Logos/Enterprise/Enterprise";
 import MinIOEnterprise from "./Logos/MinIO/MinIOEnterprise";
 import MinIOEnterpriseOS from "./Logos/MinIO/MinIOEnterpriseOS";
 import MinIOEnterpriseOSVertical from "./Logos/MinIO/MinIOEnterpriseOSVertical";
-import AIStor from "./Logos/AIStor/AIStor";
-import AIStorHorizontal from "./Logos/AIStor/AIStorHorizontal";
-import AIStorTag from "./Logos/AIStor/AIStorTag";
 
 const ApplicationLogo: FC<ApplicationLogoProps> = ({
   applicationName,
   subVariant = "simple",
   inverse,
   onClick,
+  customLogoSrc,
 }) => {
   switch (applicationName) {
     case "console":
@@ -110,16 +108,6 @@ const ApplicationLogo: FC<ApplicationLogoProps> = ({
       return <GlobalConsole inverse={!!inverse} onClick={onClick} />;
     case "enterprise":
       return <Enterprise inverse={!!inverse} onClick={onClick} />;
-    case "aistor":
-      switch (subVariant) {
-        case "simple":
-          return <AIStor inverse={!!inverse} onClick={onClick} />;
-          break;
-        case "horizontal":
-          return <AIStorHorizontal inverse={!!inverse} onClick={onClick} />;
-        default:
-          return <AIStorTag inverse={!!inverse} onClick={onClick} />;
-      }
     case "minio":
       switch (subVariant) {
         case "enterprise":
@@ -134,6 +122,10 @@ const ApplicationLogo: FC<ApplicationLogoProps> = ({
         default:
           return <ThemedLogo onClick={onClick} />;
       }
+    case "custom":
+      return <img src={customLogoSrc} style={{ width: "80%", height: "70%", objectFit: "contain" }} onClick={onClick} />;
+    case "customwhite":
+      return <img src={customLogoSrc} style={{ width: "80%", height: "70%", objectFit: "contain" , filter: "brightness(0) invert(1)" }} onClick={onClick} />;
   }
 };
 

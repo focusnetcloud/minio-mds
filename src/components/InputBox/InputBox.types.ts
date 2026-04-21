@@ -15,10 +15,11 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import React from "react";
-import { CSSObject, DefaultTheme } from "styled-components";
+import { CSSObject } from "styled-components";
 import { CommonHelpTipPlacement } from "../HelpTip/HelpTip.types";
 
-export interface InputBoxProps {
+export interface InputBoxProps
+  extends React.InputHTMLAttributes<HTMLInputElement> {
   id: string;
   fullWidth?: boolean;
   label?: string;
@@ -36,7 +37,6 @@ export interface InputBoxProps {
   error?: string;
   helpTip?: React.ReactNode;
   helpTipPlacement?: CommonHelpTipPlacement;
-  originType?: string;
 }
 
 export interface InputContainerProps {
@@ -47,5 +47,6 @@ export interface InputContainerProps {
   className?: string;
 }
 
-export type InputBoxElement = InputBoxProps &
-  React.InputHTMLAttributes<HTMLInputElement>;
+export interface ExtraInputProps {
+  originType?: string;
+}

@@ -15,7 +15,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import React, { useState } from "react";
-import { Meta, Story } from "@storybook/react-webpack5";
+import { Meta, Story } from "@storybook/react";
 
 import ModalBox from "./ModalBox";
 import { ModalBoxProps } from "./ModalBox.types";
@@ -145,16 +145,4 @@ CustomMaxWidth.args = {
   title: "Test Title",
   titleIcon: <TestIcon />,
   customMaxWidth: 250,
-};
-
-export const CustomStyles = Template.bind({});
-
-CustomStyles.args = {
-  title: "Test Title",
-  titleIcon: <TestIcon />,
-  sx: {
-    "& .dialogContent": {
-      backgroundColor: "red",
-    },
-  },
 };

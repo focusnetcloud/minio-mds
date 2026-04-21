@@ -38,7 +38,9 @@ export interface ApplicationLogoProps {
     | "globalconsole"
     | "minio"
     | "enterprise"
-    | "aistor";
+    | "custom"
+    | "customwhite";
+  customLogoSrc?: string;
   subVariant?:
     | "simple"
     | "AGPL"

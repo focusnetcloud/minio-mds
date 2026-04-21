@@ -70,7 +70,7 @@ const MainContainer: FC<MainContainerProps> = ({
       mobileModeAuto={mobileModeAuto}
       sx={sx}
     >
-      {menu && cloneElement(menu)}
+      {menu && cloneElement(menu, { mobileModeAuto })}
       <CustomMain horizontal={horizontal} className={"mainPage"}>
         {children}
       </CustomMain>

@@ -15,7 +15,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import React from "react";
-import { Meta, Story } from "@storybook/react-webpack5";
+import { Meta, Story } from "@storybook/react";
 
 import HelpTip from "./HelpTip";
 import StoryThemeProvider from "../../utils/StoryThemeProvider";

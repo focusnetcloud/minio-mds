@@ -32,6 +32,7 @@ export interface MenuProps {
   middleComponent?: React.ReactNode;
   endComponent?: React.ReactNode;
   mobileModeAuto?: boolean;
+  collapsedIcon?: React.ReactNode;
 }
 
 export interface MenuItemProps {

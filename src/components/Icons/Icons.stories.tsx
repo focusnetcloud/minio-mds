@@ -15,7 +15,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import { Fragment, ReactNode, useState } from "react";
-import { Meta, Story } from "@storybook/react-webpack5";
+import { Meta, Story } from "@storybook/react";
 
 import * as cicons from "./";
 import * as micons from "./SidebarMenus";
@@ -1179,12 +1179,6 @@ const Template: Story = (args) => {
             </div>
 
             <div className="story-icon">
-              <cicons.TrashOffIcon />
-              <br />
-              TrashOffIcon
-            </div>
-
-            <div className="story-icon">
               <cicons.UploadFile />
               <br />
               UploadFile
@@ -1606,11 +1600,6 @@ const Template: Story = (args) => {
               <ficons.FolderBrowserIcon />
               <br />
               FolderBrowserIcon
-            </div>
-            <div className="story-icon">
-              <ficons.TrashOffIcon />
-              <br />
-              TrashOffIcon
             </div>
           </IconDisplay>
         </Grid>

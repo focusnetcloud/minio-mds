@@ -27,7 +27,6 @@ import MenuSectionHeader from "./MenuSectionHeader";
 import LogoutIcon from "../../Icons/LogoutIcon";
 import Tooltip from "../../Tooltip/Tooltip";
 import MinIOTierIconXs from "../../Icons/MinIOTierIconXs";
-import MenuDivider from "../Common/MenuDivider";
 
 const VerticalMenuDrawer = styled.div<MenuConstructProps>(({ theme, sx }) => {
   return {
@@ -210,7 +209,7 @@ const VerticalMenu: FC<MenuProps> = ({
   collapseAction,
   currentPath,
   endComponent,
-  middleComponent,
+  collapsedIcon,
   sx,
 }) => {
   let currTitle = "";
@@ -231,13 +230,12 @@ const VerticalMenu: FC<MenuProps> = ({
           <Box className={"collapsedMenuHeader"}>
             <Tooltip tooltip={"Expand Menu"} placement={"right"}>
               <span className={"collapsedIcon"}>
-                <MinIOTierIconXs />
+                {collapsedIcon || <MinIOTierIconXs />}
               </span>
             </Tooltip>
           </Box>
         </Box>
         <Box className={"menuItems"}>
-          {middleComponent}
           {options &&
             options.map((option) => {
               let extraItem = null;
@@ -284,7 +282,7 @@ const VerticalMenu: FC<MenuProps> = ({
           {signOutAction && (
             <Box sx={{ marginTop: "auto" }}>
               {endComponent}
-              <MenuDivider />
+              <MenuSectionHeader label={""} />
               <MenuItem
                 id="sign-out"
                 group={"common"}
