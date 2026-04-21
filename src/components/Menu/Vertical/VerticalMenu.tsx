@@ -209,6 +209,7 @@ const VerticalMenu: FC<MenuProps> = ({
   collapseAction,
   currentPath,
   endComponent,
+  collapsedIcon,
   sx,
 }) => {
   let currTitle = "";
@@ -229,7 +230,7 @@ const VerticalMenu: FC<MenuProps> = ({
           <Box className={"collapsedMenuHeader"}>
             <Tooltip tooltip={"Expand Menu"} placement={"right"}>
               <span className={"collapsedIcon"}>
-                <MinIOTierIconXs />
+                {collapsedIcon || <MinIOTierIconXs />}
               </span>
             </Tooltip>
           </Box>

@@ -49,6 +49,7 @@ const ApplicationLogo: FC<ApplicationLogoProps> = ({
   subVariant = "simple",
   inverse,
   onClick,
+  customLogoSrc,
 }) => {
   switch (applicationName) {
     case "console":
@@ -121,6 +122,10 @@ const ApplicationLogo: FC<ApplicationLogoProps> = ({
         default:
           return <ThemedLogo onClick={onClick} />;
       }
+    case "custom":
+      return <img src={customLogoSrc} style={{ width: "80%", height: "70%", objectFit: "contain" }} onClick={onClick} />;
+    case "customwhite":
+      return <img src={customLogoSrc} style={{ width: "80%", height: "70%", objectFit: "contain" , filter: "brightness(0) invert(1)" }} onClick={onClick} />;
   }
 };
 
